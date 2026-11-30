@@ -2,21 +2,17 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>鸡尾酒助手</title>  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#0d0b09">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>夜酌 · 鸡尾酒助手</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0B0A09">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="鸡尾酒">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="夜酌">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
   <link rel="icon" href="icon-192.png">
-  <style>
-    /* 装成应用后铺满屏幕，去掉模拟手机外壳 */
-    html,body{background:#0d0b09!important;padding:0!important;margin:0!important}
-    .phone{width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;
-      border-radius:0!important;border:0!important;box-shadow:none!important}
-  </style>
 
 </head>
 <body>
@@ -2339,12 +2335,12 @@ button{cursor:pointer}
 
 /* Unified Top Bar across Views */
 .ui-topbar,.c-head,#practice .topbar{
-  flex:none;height:56px;display:flex;align-items:center;gap:12px;
-  padding:0 16px;background:rgba(15,13,11,.88);backdrop-filter:blur(12px);
+  flex:none;height:calc(56px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;
+  padding:env(safe-area-inset-top,0px) 16px 0;background:rgba(15,13,11,.88);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);width:100%;
 }
 @media (min-width:900px){
-  .ui-topbar,.c-head,#practice .topbar{padding:0 28px}
+  .ui-topbar,.c-head,#practice .topbar{padding:env(safe-area-inset-top,0px) 28px 0}
 }
 .ui-back,.c-back,.ui-prac-back{
   width:34px;height:34px;border-radius:50%;flex:none;
@@ -2381,7 +2377,7 @@ h1{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.2px;m
 /* ==========================================================================
    1. HOME DASHBOARD (#home)
    ========================================================================== */
-#home.layer.on{overflow-y:auto;padding:16px 18px 20px;gap:12px}
+#home.layer.on{overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 20px;gap:12px}
 @media (min-width:900px){
   #home.layer.on{padding:28px 34px 26px;gap:16px}
 }
@@ -2907,7 +2903,7 @@ h1{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.2px;m
 .modal.on{display:flex}
 .mbox{
   width:100%;max-width:460px;background:var(--s1);border:1px solid var(--line);
-  border-radius:20px 20px 0 0;padding:18px 18px 22px;max-height:86vh;overflow-y:auto;
+  border-radius:20px 20px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));max-height:86vh;overflow-y:auto;
 }
 .mh{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:650;margin-bottom:12px}
 .mx{border:0;background:transparent;color:var(--t3);font-size:17px}
@@ -2951,7 +2947,7 @@ h1{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.2px;m
 .v2-me{
   position:fixed;top:0;bottom:0;left:0;width:min(310px,84vw);
   background:linear-gradient(180deg,#181410,#100D0A);border-right:1px solid var(--line);
-  padding:20px 16px;transform:translateX(-102%);transition:transform .24s var(--ease);
+  padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-102%);transition:transform .24s var(--ease);
   z-index:50;display:flex;flex-direction:column;gap:8px;overflow-y:auto;
 }
 .v2-me.on{transform:translateX(0)}
@@ -3837,40 +3833,52 @@ h1{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.2px;m
 </script>
 
 <style>
-#insthint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 86px);
-  z-index:99;background:rgba(28,23,19,.96);border:1px solid rgba(224,170,85,.42);color:#e9bc78;
-  font:600 12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:11px 16px;border-radius:999px;
-  box-shadow:0 10px 26px rgba(0,0,0,.5);display:none;align-items:center;gap:7px;cursor:pointer;letter-spacing:.2px}
+#insthint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 74px);
+  z-index:99;background:rgba(28,23,19,.96);border:1px solid rgba(217,167,90,.42);color:#F0C987;
+  font:600 12px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:9px 10px 9px 15px;border-radius:999px;
+  box-shadow:0 10px 26px rgba(0,0,0,.5);display:none;align-items:center;gap:8px;cursor:pointer;letter-spacing:.2px;white-space:nowrap}
 #insthint.on{display:flex}
+#insthint .instx{border:0;background:rgba(245,236,224,.08);color:#B8ADA0;width:20px;height:20px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;padding:0;cursor:pointer}
 #instsheet{position:fixed;inset:0;z-index:100;background:rgba(10,8,7,.72);display:none;
-  align-items:flex-end;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+  align-items:flex-end;justify-content:center;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(3px)}
 #instsheet.on{display:flex}
 #instsheet .box{width:100%;max-width:360px;background:#191512;border:1px solid rgba(255,255,255,.08);
   border-radius:18px;padding:20px 18px;color:#f3ece3;font:13px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 #instsheet .box h3{margin:0 0 10px;font-size:16px}
 #instsheet .box p{margin:0 0 8px;color:#b6a999}
-#instsheet .box b{color:#e9bc78}
-#instsheet .box button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;
-  background:linear-gradient(180deg,#e6b161,#cf9743);color:#241605;font:600 14px/1 inherit;cursor:pointer}
+#instsheet .box b{color:#F0C987}
+#instsheet .acts{display:flex;gap:8px;margin-top:12px}
+#instsheet .acts button{flex:1;padding:12px;border-radius:12px;border:0;font:600 13.5px/1 inherit;cursor:pointer}
+#instsheet .acts .ok{background:linear-gradient(180deg,#ECC580,#D59F4E);color:#1D1305}
+#instsheet .acts .no{background:#25211D;color:#B8ADA0;border:1px solid rgba(245,236,224,.085)}
 </style>
-<div id="insthint">⬇︎ 安装到桌面</div>
+<div id="insthint"><span>⬇︎ 安装到桌面</span><button class="instx" type="button" aria-label="关闭安装提示">×</button></div>
 <div id="instsheet"><div class="box">
   <h3>装到手机桌面</h3>
+  <p><b>iPhone Safari：</b>点底部「分享」→「添加到主屏幕」。如果在微信里打开，先点右上角 ··· →「在默认浏览器中打开」（Safari），再点底部「分享」→「添加到主屏幕」。</p>
   <p><b>安卓 Chrome：</b>点右上角 <b>⋮</b> → 找「安装应用」或「添加到主屏幕」。</p>
-  <p><b>iPhone Safari：</b>点底部「分享」→「添加到主屏幕」。</p>
   <p>如果没看到「安装应用」，先刷新一次页面，等两三秒再点菜单。</p>
-  <button onclick="document.getElementById('instsheet').classList.remove('on')">知道了</button>
+  <div class="acts">
+    <button class="no" type="button" id="instNever">不再提示</button>
+    <button class="ok" type="button" onclick="document.getElementById('instsheet').classList.remove('on')">知道了</button>
+  </div>
 </div></div>
 <script>
 (function(){
   var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   var inApp = (location.protocol === 'https:' && location.hostname === 'localhost') || /Capacitor/.test(navigator.userAgent);
-  if (standalone || inApp) return;
+  if (standalone || inApp || localStorage.getItem('inst_off')) return;
   var hint = document.getElementById('insthint');
   var sheet = document.getElementById('instsheet');
+  var closeBtn = hint.querySelector('.instx');
+  var neverBtn = document.getElementById('instNever');
   var deferred = null;
-  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; hint.classList.add('on'); });
-  setTimeout(function(){ if(!localStorage.getItem('inst_off')) hint.classList.add('on'); }, 1500);
+  function dismiss(){ localStorage.setItem('inst_off','1'); hint.classList.remove('on'); sheet.classList.remove('on'); }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; if(!localStorage.getItem('inst_off')) hint.classList.add('on'); });
+  setTimeout(function(){ if(!localStorage.getItem('inst_off') && matchMedia('(max-width: 899px)').matches) hint.classList.add('on'); }, 1500);
+  closeBtn.addEventListener('click', function(e){ e.stopPropagation(); dismiss(); });
+  neverBtn.addEventListener('click', dismiss);
   hint.addEventListener('click', function(){
     if (deferred) { deferred.prompt(); deferred = null; hint.classList.remove('on'); return; }
     sheet.classList.add('on');
